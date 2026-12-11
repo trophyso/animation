@@ -16,6 +16,15 @@ are not here: they come from the product scenes (`OneAgentPerUser`, `daylight/wi
 Every piece takes `seconds` and its composition's length follows it. Copy uses the
 daylight `==mark==` syntax for the accent.
 
+## Overlays beside a speaker
+
+`Stage` places a product overlay either in the right-hand panel of the split
+layout (`stage: "panel"`, transparent, centred at x 1420 between 1040 and 1800,
+so the speaker's window sits at x 120 to 975) or on its own sky (`stage: "full"`).
+Overlays take `cues`: seconds from the start of the clip at which each beat lands,
+so an edit can time them to the speaker's words. Unset cues fall back to defaults.
+The "5 ways" overlays (`src/FiveWays/overlays/`) show the pattern.
+
 A video's own set lives in its own folder (see `src/FiveWays/`): a `copy.ts` with
 the props, and a `Compositions.tsx` that registers them with `KitSet` under a prefix.
 
