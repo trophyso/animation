@@ -27,7 +27,7 @@ export const LegacyChips: React.FC<LegacyChipsProps> = ({ seconds, stage, cues, 
   const rows = [chips.slice(0, 2), chips.slice(2, 4), chips.slice(4)];
   let k = -1;
   return (
-    <Stage stage={stage} seconds={seconds} width={stage === "panel" ? 760 : 1400}>
+    <Stage stage={stage} seconds={seconds} width={stage === "full" ? 1400 : 760}>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 26 }}>
         {rows.map((row, r) => (
           <div key={r} style={{ display: "flex", gap: 22 }}>

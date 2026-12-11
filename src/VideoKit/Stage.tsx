@@ -8,9 +8,12 @@ import { SkyGround } from "./SkyGround";
 /**
  * Where an overlay sits. "panel": transparent, centred in the right-hand
  * panel beside the speaker's framed head (the split layout), for an alpha
- * render. "full": on the sky, centred in the frame, as a cutaway.
+ * render. "panel-sky": the same place on the sky, rendered opaque, for
+ * editors that mishandle soft alpha in video (InVideo does): it goes under
+ * the head track and stands in for the sky plate. "full": on the sky,
+ * centred in the frame, as a cutaway.
  */
-export const stageSchema = z.enum(["panel", "full"]);
+export const stageSchema = z.enum(["panel", "panel-sky", "full"]);
 export type StageName = z.infer<typeof stageSchema>;
 
 /** The split layout's right-hand panel (the head window takes x 120 to 975) */
@@ -26,7 +29,7 @@ export const overlayBase = {
 /** The overlay's content, entered and cleared with the kit's motion, on its stage */
 export const Stage: React.FC<{ stage: StageName; seconds: number; width: number; children: React.ReactNode }> = ({ stage, seconds, width, children }) => {
   const frame = useCurrentFrame();
-  const cx = stage === "panel" ? PANEL.cx : W / 2;
+  const cx = stage === "full" ? W / 2 : PANEL.cx;
   const body = (
     <div
       style={{
@@ -46,7 +49,7 @@ export const Stage: React.FC<{ stage: StageName; seconds: number; width: number;
       {children}
     </div>
   );
-  return stage === "full" ? <SkyGround>{body}</SkyGround> : <AbsoluteFill>{body}</AbsoluteFill>;
+  return stage === "panel" ? <AbsoluteFill>{body}</AbsoluteFill> : <SkyGround>{body}</SkyGround>;
 };
 
 /** A cue's frame (seconds from the overlay's start), or a fallback when the cue is missing */

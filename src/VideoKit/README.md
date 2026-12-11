@@ -21,6 +21,13 @@ daylight `==mark==` syntax for the accent.
 `Stage` places a product overlay either in the right-hand panel of the split
 layout (`stage: "panel"`, transparent, centred at x 1420 between 1040 and 1800,
 so the speaker's window sits at x 120 to 975) or on its own sky (`stage: "full"`).
+For InVideo use `stage: "panel-sky"`: the same place, rendered opaque on the sky,
+put on a track under the speaker so it stands in for the sky plate. InVideo
+mishandles soft alpha in video (WebM and ProRes alike: half-transparent pixels
+come out far too faint), while hard edges and PNG stills are fine. So lower thirds
+go to InVideo as PNG stills (`npx remotion still ... --frame=120`) with the
+editor's own fade.
+
 Overlays take `cues`: seconds from the start of the clip at which each beat lands,
 so an edit can time them to the speaker's words. Unset cues fall back to defaults.
 The "5 ways" overlays (`src/FiveWays/overlays/`) show the pattern.
