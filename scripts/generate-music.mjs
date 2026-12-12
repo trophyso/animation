@@ -5,8 +5,17 @@
  * a track by key (src/music.ts) and mix it under the voice.
  *
  * Usage: npm run music -- --track indie-electronic [--seconds 45] [--force]
+ *        npm run music -- --plan five-ways [--force]
  * An existing file is kept unless --force (every generation is different, so
  * regenerating replaces the track you have been listening to).
+ *
+ * --plan reads scripts/music-plans/<name>.json and writes public/music/<name>.mp3.
+ * A plan scores a longer video: one of the tracks' styles for the whole piece,
+ * plus timed sections (a section per part of the edit, so the music changes
+ * on its chapter cards and ends with the video). Its shape:
+ *   { "track": "indie-electronic", "sections": [{ "name": "Intro", "ms": 25500,
+ *     "styles": ["Sparse and gentle"], "avoid": [] }, ...] }
+ * Sections run 3 to 120 s each, up to 10 minutes in all.
  *
  * Env (shell or .env): ELEVENLABS_API_KEY. Starter plan: about 10 credits a
  * second of music, and at most 2 requests at once.
@@ -54,12 +63,14 @@ const opt = (name) => {
   const i = args.indexOf(`--${name}`);
   return i === -1 ? undefined : args[i + 1];
 };
-const track = opt("track");
-const seconds = Number(opt("seconds") ?? 45);
+const planName = opt("plan");
+const plan = planName ? JSON.parse(readFileSync(join(ROOT, "scripts", "music-plans", `${planName}.json`), "utf8")) : undefined;
+const track = plan ? plan.track : opt("track");
+const seconds = plan ? plan.sections.reduce((t, s) => t + s.ms, 0) / 1000 : Number(opt("seconds") ?? 45);
 const force = args.includes("--force");
 
 if (!track || !TRACKS[track]) {
-  console.error(`Usage: npm run music -- --track <${Object.keys(TRACKS).join("|")}> [--seconds 45] [--force]`);
+  console.error(`Usage: npm run music -- --track <${Object.keys(TRACKS).join("|")}> [--seconds 45] [--force]\n       npm run music -- --plan <name> [--force]`);
   process.exit(1);
 }
 if (!process.env.ELEVENLABS_API_KEY) {
@@ -67,18 +78,40 @@ if (!process.env.ELEVENLABS_API_KEY) {
   process.exit(1);
 }
 
-const out = join(OUT_DIR, `${track}.mp3`);
+const out = join(OUT_DIR, `${planName ?? track}.mp3`);
 if (existsSync(out) && !force) {
   console.log(`${out} exists; pass --force to replace it`);
   process.exit(0);
 }
 
-const body = JSON.stringify({
-  prompt: `${TRACKS[track]} ${BED}`,
-  music_length_ms: Math.round(seconds * 1000),
-  model_id: "music_v1",
-  force_instrumental: true,
-});
+/** A sentence per style, so the plan's global styles say the same as the track's prompt */
+const sentences = (text) => text.split(/(?<=\.)\s+/).map((s) => s.replace(/\.$/, "")).filter(Boolean);
+
+// A composition plan can't take force_instrumental, so the sections carry no lines and vocals are avoided outright.
+const body = JSON.stringify(
+  plan
+    ? {
+        composition_plan: {
+          positive_global_styles: [...sentences(TRACKS[track]), ...sentences(BED).filter((s) => s !== "No vocals")],
+          negative_global_styles: ["Vocals", "Singing", "Spoken word", "Big drops"],
+          sections: plan.sections.map((s) => ({
+            section_name: s.name,
+            positive_local_styles: s.styles,
+            negative_local_styles: s.avoid ?? [],
+            duration_ms: s.ms,
+            lines: [],
+          })),
+        },
+        model_id: "music_v1",
+        respect_sections_durations: true,
+      }
+    : {
+        prompt: `${TRACKS[track]} ${BED}`,
+        music_length_ms: Math.round(seconds * 1000),
+        model_id: "music_v1",
+        force_instrumental: true,
+      },
+);
 
 for (let attempt = 1; ; attempt++) {
   const res = await fetch("https://api.elevenlabs.io/v1/music?output_format=mp3_44100_128", {

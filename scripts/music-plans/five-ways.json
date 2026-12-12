@@ -1,0 +1,82 @@
+{
+  "track": "indie-electronic",
+  "note": "Draft 3 of '5 ways Trophy is different' (4:21). Section edges are the title, the five chapter cards and the end card.",
+  "sections": [
+    {
+      "name": "Story intro",
+      "ms": 25500,
+      "styles": [
+        "Sparse and gentle: soft synth arpeggio and airy pads, no kick yet",
+        "Slowly building anticipation under a spoken story"
+      ],
+      "avoid": [
+        "Loud drums"
+      ]
+    },
+    {
+      "name": "Title drop",
+      "ms": 16333,
+      "styles": [
+        "The full groove enters on the first beat: four-on-the-floor kick, plucky bass, shimmering arpeggio",
+        "Confident and bright"
+      ],
+      "avoid": []
+    },
+    {
+      "name": "Way one",
+      "ms": 46292,
+      "styles": [
+        "Opens on the chapter card with a soft filter sweep, then a steady groove that stays out of the way of speech.",
+        "Core groove: kick, soft hats, plucky bass, arpeggio"
+      ],
+      "avoid": []
+    },
+    {
+      "name": "Way two",
+      "ms": 41292,
+      "styles": [
+        "Opens on the chapter card with a soft filter sweep, then a steady groove that stays out of the way of speech.",
+        "Variation: the arpeggio moves to a new chord pattern, gentle claps on the backbeat"
+      ],
+      "avoid": []
+    },
+    {
+      "name": "Way three",
+      "ms": 43708,
+      "styles": [
+        "Opens on the chapter card with a soft filter sweep, then a steady groove that stays out of the way of speech.",
+        "Variation: stripped back to kick, bass and soft plucks, pads open up"
+      ],
+      "avoid": []
+    },
+    {
+      "name": "Way four",
+      "ms": 37625,
+      "styles": [
+        "Opens on the chapter card with a soft filter sweep, then a steady groove that stays out of the way of speech.",
+        "Variation: arpeggio returns brighter, light percussion"
+      ],
+      "avoid": []
+    },
+    {
+      "name": "Way five and close",
+      "ms": 45500,
+      "styles": [
+        "Opens on the chapter card with a soft filter sweep, then a steady groove that stays out of the way of speech.",
+        "Builds gently toward the end: fuller pads and arpeggio, steady energy"
+      ],
+      "avoid": []
+    },
+    {
+      "name": "Logo outro",
+      "ms": 5042,
+      "styles": [
+        "A final resolving chord on the first beat, then it rings out and fades to silence",
+        "No drums after the first beat"
+      ],
+      "avoid": [
+        "Drums continuing"
+      ]
+    }
+  ]
+}
