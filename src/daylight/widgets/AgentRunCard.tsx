@@ -32,7 +32,7 @@ export const AgentRunCard: React.FC<{
   blur?: boolean;
   headOpacity?: number;
   labelOpacity?: number;
-  /** Per-signal text opacity and rise (px); the glow dot has its own opacity */
+  /** Per-signal text opacity and rise (px); the bullet has its own opacity */
   signalOpacities?: readonly number[];
   signalRises?: readonly number[];
   dotOpacities?: readonly number[];
@@ -126,7 +126,7 @@ export const AgentRunCard: React.FC<{
                     height: 6 * s,
                     marginTop: 6 * s,
                     borderRadius: "50%",
-                    background: theme.glow,
+                    background: alpha(theme.inkMuted, 0.45),
                     flex: "none",
                     opacity: dotOpacity,
                   }}

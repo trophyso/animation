@@ -3,7 +3,7 @@ import { Avatar } from "../Avatar";
 import { monoFont, sansFont } from "../fonts";
 import { GlassCard } from "../Glass";
 import { Ph } from "../icons";
-import { Label, Sun } from "../Text";
+import { Label } from "../Text";
 import { SegControl } from "../SegControl";
 import { alpha, RADIUS, type Theme } from "../tokens";
 
@@ -38,7 +38,7 @@ const Move: React.FC<{ move: string; theme: Theme; s: number }> = ({ move, theme
 /**
  * Leaderboard widget: segmented control + period label over five ranked rows.
  * `rowEnter` holds one eased 0→1 per row (fade + rise); `youWash` fades the You
- * row's accent wash and ring in; `sunOpacity` the glow dot on the You row.
+ * row's accent wash and ring in.
  */
 export const LeaderboardCard: React.FC<{
   tabs: readonly string[];
@@ -51,9 +51,8 @@ export const LeaderboardCard: React.FC<{
   accent: string;
   accentMuted: string;
   s?: number;
-  sunOpacity?: number;
   style?: React.CSSProperties;
-}> = ({ tabs, active, period, rows, rowEnter, youWash, theme, accent, accentMuted, s = 1, sunOpacity = 0, style }) => (
+}> = ({ tabs, active, period, rows, rowEnter, youWash, theme, accent, accentMuted, s = 1, style }) => (
   <GlassCard theme={theme} radius={RADIUS.widget} padding={`${22 * s}px ${24 * s}px`} style={{ display: "flex", flexDirection: "column", gap: 14 * s, ...style }}>
     <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 8 * s }}>
       <SegControl options={[...tabs]} active={active} theme={theme} s={s} optionWidth={92} />
@@ -94,7 +93,6 @@ export const LeaderboardCard: React.FC<{
                     opacity: wash,
                   }}
                 />
-                <Sun size={8} glow={theme.glow} style={{ position: "absolute", left: -4, top: "50%", translate: "0px -4px", opacity: sunOpacity }} />
               </>
             ) : null}
             <span

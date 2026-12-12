@@ -5,7 +5,6 @@ import { displayFont, monoFont, sansFont } from "../../daylight/fonts";
 import { GlassCard } from "../../daylight/Glass";
 import { Ph, type IconName } from "../../daylight/icons";
 import { countUp, fadeUp, lerp, prog } from "../../daylight/motion";
-import { Sun } from "../../daylight/Text";
 import { alpha, EASE, RADIUS } from "../../daylight/tokens";
 import { accent, accentMuted, f, theme } from "../../VideoKit/kit";
 import { cueFrame, overlayBase, Stage } from "../../VideoKit/Stage";
@@ -54,7 +53,6 @@ export const Objectives: React.FC<ObjectivesProps> = ({ seconds, stage, cues, ro
             ...fadeUp(frame, cueFrame(cues, rows.length, seconds - 2), f(0.45), 8),
           }}
         >
-          <Sun size={7 * S} glow={theme.glow} />
           {footer}
         </div>
       </GlassCard>
@@ -354,10 +352,7 @@ export const AgentContext: React.FC<AgentContextProps> = ({ seconds, stage, cues
   return (
     <Stage stage={stage} seconds={seconds} width={CARD_W}>
       <GlassCard theme={theme} radius={RADIUS.widget * S * 0.8} padding={16 * S} style={{ width: CARD_W, display: "flex", flexDirection: "column", gap: 10 * S }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8 * S }}>
-          <Sun size={7 * S} glow={theme.glow} />
-          <CardHead label={label} style={{ flex: 1 }} />
-        </div>
+        <CardHead label={label} />
         <div style={{ display: "flex", flexDirection: "column", gap: 8 * S, padding: 10 * S, borderRadius: 12 * S, background: theme.muted }}>
           {chips.map((chip, i) => {
             const p = prog(frame, cueFrame(cues, i, 0.3 + i * 0.7), f(0.5), EASE.MOVE);

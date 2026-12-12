@@ -4,7 +4,6 @@ import { z } from "zod";
 import { GlassCard } from "../daylight/Glass";
 import { displayFont, monoFont, sansFont } from "../daylight/fonts";
 import { blurIn } from "../daylight/motion";
-import { Sun } from "../daylight/Text";
 import { RADIUS } from "../daylight/tokens";
 import { accent, f, SAFE, secondsSchema, theme } from "./kit";
 import { enterStyle, exitStyle } from "./motion";
@@ -21,20 +20,17 @@ export type LowerThirdProps = z.infer<typeof lowerThirdSchema>;
 
 /**
  * A speaker's name card over footage, on a transparent background (render as
- * ProRes 4444 or VP9 with alpha). A strong glass card with the sun dot: the
- * card rises in, the name and role follow, it clears softly at the end.
+ * ProRes 4444 or VP9 with alpha). A strong glass card (no sun dot: it is
+ * never used in video): the card rises in, the name and role follow, it clears softly at the end.
  */
 export const LowerThird: React.FC<LowerThirdProps> = ({ name, role, side, seconds }) => {
   const frame = useCurrentFrame();
   return (
     <AbsoluteFill>
       <div style={{ position: "absolute", bottom: SAFE.y + 24, [side]: SAFE.x, ...enterStyle(frame), ...exitStyle(frame, seconds) }}>
-        <GlassCard theme={theme} radius={RADIUS.panel} padding="24px 36px 26px 30px" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 16, ...blurIn(frame, f(0.12), f(0.4), 8) }}>
-            <Sun size={14} glow={theme.glow} />
-            <span style={{ fontFamily: displayFont, fontWeight: 400, fontSize: 48, lineHeight: 1.05, letterSpacing: "-0.03em", color: theme.ink, whiteSpace: "nowrap" }}>{name}</span>
-          </div>
-          <div style={{ paddingLeft: 30, fontFamily: monoFont, fontWeight: 400, fontSize: 24, lineHeight: 1.3, color: theme.inkMuted, whiteSpace: "nowrap", ...blurIn(frame, f(0.24), f(0.4), 8) }}>
+        <GlassCard theme={theme} radius={RADIUS.panel} padding="24px 36px 26px 36px" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <div style={{ fontFamily: displayFont, fontWeight: 400, fontSize: 48, lineHeight: 1.05, letterSpacing: "-0.03em", color: theme.ink, whiteSpace: "nowrap", ...blurIn(frame, f(0.12), f(0.4), 8) }}>{name}</div>
+          <div style={{ fontFamily: monoFont, fontWeight: 400, fontSize: 24, lineHeight: 1.3, color: theme.inkMuted, whiteSpace: "nowrap", ...blurIn(frame, f(0.24), f(0.4), 8) }}>
             {role}
           </div>
         </GlassCard>

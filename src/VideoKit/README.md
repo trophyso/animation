@@ -16,6 +16,9 @@ are not here: they come from the product scenes (`OneAgentPerUser`, `daylight/wi
 Every piece takes `seconds` and its composition's length follows it. Copy uses the
 daylight `==mark==` syntax for the accent.
 
+No orange sun dots (the glow dot from the website) anywhere in video: not on name
+cards, card headers, footers or list bullets. List bullets use muted ink.
+
 ## Overlays beside a speaker
 
 `Stage` places a product overlay either in the right-hand panel of the split
