@@ -180,10 +180,6 @@ export const ThumbnailImage: React.FC<Props> = ({ title, sky, person, layout = "
                         fillOpacity={d.o}
                     />
                 ))}
-                {/* The one point lit where the agent acted */}
-                <circle cx={60} cy={122} r={9} fill={ink.glow} fillOpacity={0.12} />
-                <circle cx={60} cy={122} r={5.5} fill={ink.glow} fillOpacity={0.3} />
-                <circle cx={60} cy={122} r={3} fill={ink.glow} />
             </svg>
 
             <div

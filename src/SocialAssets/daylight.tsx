@@ -104,19 +104,7 @@ export const SkyFill: React.FC<{ sky: Sky | "day" }> = ({ sky }) => (
   </>
 );
 
-/** The sun dot: the only pictorial mark, "a moment in a customer's day" */
-export const Sun: React.FC<{ size?: number }> = ({ size = 10 }) => (
-  <span
-    style={{
-      width: size,
-      height: size,
-      borderRadius: "50%",
-      background: DL.glow,
-      boxShadow: `0 0 0 ${Math.round(size * 0.375)}px ${a(DL.glow, 0.35)}`,
-      flex: "none",
-    }}
-  />
-);
+/* No sun dot (the orange glow dot): Charlie, 2026-12-12, it is not used anywhere. */
 
 /** Mono uppercase kicker, labelling the sky with its time */
 export const Eyebrow: React.FC<{
@@ -139,7 +127,6 @@ export const Eyebrow: React.FC<{
       whiteSpace: "nowrap",
     }}
   >
-    <Sun size={Math.round(size * 0.6)} />
     {children}
   </div>
 );
@@ -204,16 +191,11 @@ export const Person: React.FC<{
 
   if (treatment === "dots") {
     const ink = night ? DL.onNight : DL.onSky;
-    const glow = night ? "#ffc27a" : DL.glow;
     return (
       <svg width={width} height={height} viewBox="0 0 120 140" style={style}>
         {personDots(who).map((d, i) => (
           <circle key={i} cx={d.x} cy={d.y} r={d.r} fill={ink} fillOpacity={d.o} />
         ))}
-        {/* The one point lit where the agent acted */}
-        <circle cx={60} cy={122} r={9} fill={glow} fillOpacity={0.12} />
-        <circle cx={60} cy={122} r={5.5} fill={glow} fillOpacity={0.3} />
-        <circle cx={60} cy={122} r={3} fill={glow} />
       </svg>
     );
   }
