@@ -72,11 +72,9 @@ export const FounderMail: React.FC<FounderMailProps> = ({ seconds, stage, cues, 
   const typeFrom = cueFrame(cues, 1, 0.9);
   const typeTo = cueFrame(cues, 2, seconds - 1.2);
   const typed = prog(frame, typeFrom, Math.max(1, typeTo - typeFrom), [0.3, 0, 0.7, 1]);
-  const chars = Math.round(typed * body.length);
-  // Never cut a ==mark== open: close it while it is being typed
-  let partial = body.slice(0, chars);
-  if ((partial.match(/==/g) ?? []).length % 2 === 1) partial += "==";
-  const caret = typed < 1 && Math.floor(frame / 16) % 2 === 0 ? "|" : "";
+  const chars = Math.round(typed * body.replace(/==/g, "").length);
+  // A steady caret while it types (a blinking one reads as flicker at video frame rates), gone once it's done
+  const caret = 1 - prog(frame, typeTo + f(0.4), f(0.3), EASE.OUT);
   return (
     <Stage stage={stage} seconds={seconds} width={CARD_W}>
       <MailCard
@@ -88,7 +86,9 @@ export const FounderMail: React.FC<FounderMailProps> = ({ seconds, stage, cues, 
         time={time}
         subject={subject}
         subjectOpacity={prog(frame, subjectAt, f(0.4), EASE.OUT)}
-        body={`${partial}${caret}`}
+        body={body}
+        typedChars={chars}
+        caretOpacity={typed > 0 ? caret : 0}
       />
     </Stage>
   );
