@@ -1,6 +1,6 @@
 import React from "react";
 import { displayFont, monoFont, sansFont } from "./fonts";
-import { alpha, type Theme } from "./tokens";
+import { type Theme } from "./tokens";
 
 /** Renders ==marked== words in the accent (web Marked / .dl-w-marks) */
 export const Marked: React.FC<{ text: string; accent: string; markWeight?: number }> = ({ text, accent, markWeight }) => {
@@ -88,23 +88,9 @@ export const Label: React.FC<{ children: React.ReactNode; color: string; s?: num
   </span>
 );
 
-/** The sun dot: glow with a 3px ring at glow/0.35 */
-export const Sun: React.FC<{ size?: number; glow: string; style?: React.CSSProperties }> = ({ size = 8, glow, style }) => (
-  <span
-    style={{
-      display: "inline-block",
-      width: size,
-      height: size,
-      borderRadius: "50%",
-      background: glow,
-      boxShadow: `0 0 0 ${Math.round(size * 0.375)}px ${alpha(glow, 0.35)}`,
-      flex: "none",
-      ...style,
-    }}
-  />
-);
+/* No sun dot (the orange glow dot): Charlie, 2026-12-12, it is not used in video at all. */
 
-/** Mono uppercase kicker with the sun dot, labelling the sky with its hour */
+/** Mono uppercase kicker labelling the sky with its hour */
 export const Kicker: React.FC<{ hour: string; theme: Theme; size?: number; style?: React.CSSProperties }> = ({
   hour,
   theme,
@@ -127,7 +113,6 @@ export const Kicker: React.FC<{ hour: string; theme: Theme; size?: number; style
       ...style,
     }}
   >
-    <Sun size={Math.round(size * 0.6)} glow={theme.glow} />
     {hour}
   </div>
 );

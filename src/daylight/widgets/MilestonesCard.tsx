@@ -2,7 +2,7 @@ import React from "react";
 import { displayFont, sansFont } from "../fonts";
 import { GlassCard, RaisedTile } from "../Glass";
 import { Ph } from "../icons";
-import { Label, Sun } from "../Text";
+import { Label } from "../Text";
 import { alpha, RADIUS, type Theme } from "../tokens";
 
 export type MilestoneBadge = { name: string; meta: string; earned: boolean; pct: number };
@@ -81,7 +81,7 @@ const TodoBadge: React.FC<{ badge: MilestoneBadge; meter: number; metaOpacity: n
 /**
  * Milestones widget: the lit "new" row (accent-muted wash, ink icon tile) over a
  * three-column badge grid. `meter` is the todo badge's eased fill (0→1 of its
- * pct), `metaOpacity` its progress label, `sunOpacity` the glow dot on the lit row.
+ * pct), `metaOpacity` its progress label.
  */
 export const MilestonesCard: React.FC<{
   lit: { name: string; detail: string; note: string };
@@ -91,9 +91,8 @@ export const MilestonesCard: React.FC<{
   theme: Theme;
   accentMuted: string;
   s?: number;
-  sunOpacity?: number;
   style?: React.CSSProperties;
-}> = ({ lit, badges, meter, metaOpacity = 1, theme, accentMuted, s = 1, sunOpacity = 0, style }) => (
+}> = ({ lit, badges, meter, metaOpacity = 1, theme, accentMuted, s = 1, style }) => (
   <GlassCard theme={theme} radius={RADIUS.widget} padding={`${22 * s}px ${24 * s}px`} style={{ display: "flex", flexDirection: "column", gap: 18 * s, ...style }}>
     <div
       style={{
@@ -107,7 +106,6 @@ export const MilestonesCard: React.FC<{
         background: accentMuted,
       }}
     >
-      <Sun size={8} glow={theme.glow} style={{ position: "absolute", left: -4, top: "50%", translate: "0px -4px", opacity: sunOpacity }} />
       <span
         style={{
           display: "inline-flex",

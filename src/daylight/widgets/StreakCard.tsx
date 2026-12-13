@@ -3,7 +3,7 @@ import { interpolate } from "remotion";
 import { sansFont } from "../fonts";
 import { GlassCard } from "../Glass";
 import { Ph } from "../icons";
-import { Figure, Sun } from "../Text";
+import { Figure } from "../Text";
 import { alpha, RADIUS, type Theme } from "../tokens";
 
 export type StreakDay = { letter: string; state: "kept" | "today" | "ahead" };
@@ -65,8 +65,7 @@ const Dot: React.FC<{ day: StreakDay; fill: number; gradient: readonly [string, 
 
 /**
  * Streak widget: BigFigure (count + unit) over the 7-day week. `figure` is the
- * already-formatted count, `dotFill` one eased 0→1 per kept day (in order),
- * `sunOpacity` the glow dot marking the figure as data the agent reads.
+ * already-formatted count, `dotFill` one eased 0→1 per kept day (in order).
  */
 export const StreakCard: React.FC<{
   figure: string;
@@ -76,18 +75,12 @@ export const StreakCard: React.FC<{
   gradient: readonly [string, string];
   theme: Theme;
   s?: number;
-  sunOpacity?: number;
   style?: React.CSSProperties;
-}> = ({ figure, unit, days, dotFill, gradient, theme, s = 1, sunOpacity = 0, style }) => {
+}> = ({ figure, unit, days, dotFill, gradient, theme, s = 1, style }) => {
   let keptIndex = 0;
   return (
     <GlassCard theme={theme} radius={RADIUS.widget} padding={`${22 * s}px ${24 * s}px`} style={{ display: "flex", flexDirection: "column", gap: 18 * s, ...style }}>
       <div style={{ position: "relative", display: "flex", alignItems: "baseline", gap: 10 * s }}>
-        <Sun
-          size={8}
-          glow={theme.glow}
-          style={{ position: "absolute", left: -(10 * s + 8), top: "50%", translate: "0px -4px", opacity: sunOpacity }}
-        />
         <Figure value={figure} widthCh={2} size={56 * s} color={theme.ink} lineHeight={1} tracking="-0.045em" />
         <span style={{ fontFamily: sansFont, fontWeight: 400, fontSize: 16 * s, lineHeight: `${22 * s}px`, color: theme.inkSubtle }}>{unit}</span>
       </div>

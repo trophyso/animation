@@ -43,6 +43,58 @@ const TintedMarks: React.FC<{ text: string; ink: string; accent: string; tint: n
   </div>
 );
 
+const Caret: React.FC<{ ink: string; opacity: number; s: number }> = ({ ink, opacity, s }) => (
+  <span style={{ position: "relative" }}>
+    <span
+      style={{
+        position: "absolute",
+        left: 0.5 * s,
+        top: "0.08em",
+        width: Math.max(1.5, 1.2 * s),
+        height: "1.1em",
+        background: ink,
+        opacity,
+      }}
+    />
+  </span>
+);
+
+/**
+ * Body text typed out to `chars` characters (==marks== not counted). The untyped rest stays in the
+ * layout, transparent, so lines never rewrap and the card never changes height while it types. The
+ * caret is an empty inline span with an absolute bar inside: it takes no width and adds no break.
+ */
+const TypedText: React.FC<{
+  text: string;
+  chars: number;
+  ink: string;
+  accent: string;
+  caret: number;
+  s: number;
+  style: React.CSSProperties;
+}> = ({ text, chars, ink, accent, caret, s, style }) => {
+  const parts = text.split(/(==[^=]+==)/g).filter(Boolean);
+  let left = chars;
+  let caretPlaced = false;
+  const out: React.ReactNode[] = [];
+  parts.forEach((part, i) => {
+    const marked = part.indexOf("==") === 0;
+    const body = marked ? part.slice(2, -2) : part;
+    const shown = body.slice(0, Math.max(0, left));
+    const hidden = body.slice(shown.length);
+    left -= shown.length;
+    const color = marked ? accent : ink;
+    if (shown) out.push(<span key={`${i}s`} style={{ color }}>{shown}</span>);
+    if (hidden && !caretPlaced) {
+      caretPlaced = true;
+      out.push(<Caret key="caret" ink={ink} opacity={caret} s={s} />);
+    }
+    if (hidden) out.push(<span key={`${i}h`} style={{ color: "transparent" }}>{hidden}</span>);
+  });
+  if (!caretPlaced && caret > 0) out.push(<Caret key="caret" ink={ink} opacity={caret} s={s} />);
+  return <div style={style}>{out}</div>;
+};
+
 /**
  * .dl-mail: an email as it lands, on a stack of two tilted glass sheets. The
  * head (from / time / subject) is on glass-strong; the body is a raised panel
@@ -63,6 +115,10 @@ export const MailCard: React.FC<{
   bodyOpacity?: number;
   /** 0 = marks in ink, 1 = marks in the accent */
   markTint?: number;
+  /** Type the body out: characters shown so far (==marks== not counted). Leave out to show it all. */
+  typedChars?: number;
+  /** Opacity of the typing caret, when typedChars is set */
+  caretOpacity?: number;
   style?: React.CSSProperties;
 }> = ({
   from,
@@ -77,6 +133,8 @@ export const MailCard: React.FC<{
   subjectOpacity = 1,
   bodyOpacity = 1,
   markTint = 1,
+  typedChars,
+  caretOpacity = 1,
   style,
 }) => {
   const sheet: React.CSSProperties = { position: "absolute", width: "auto", height: "auto" };
@@ -142,7 +200,19 @@ export const MailCard: React.FC<{
             opacity: bodyOpacity,
           }}
         >
-          <TintedMarks text={body} ink={theme.ink} accent={accent} tint={markTint} style={bodyStyle} />
+          {typedChars === undefined ? (
+            <TintedMarks text={body} ink={theme.ink} accent={accent} tint={markTint} style={bodyStyle} />
+          ) : (
+            <TypedText
+              text={body}
+              chars={typedChars}
+              ink={theme.ink}
+              accent={markTint >= 0.5 ? accent : theme.ink}
+              caret={caretOpacity}
+              s={s}
+              style={bodyStyle}
+            />
+          )}
         </div>
       </GlassCard>
     </div>
