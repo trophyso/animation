@@ -1,0 +1,60 @@
+{
+  "track": "indie-electronic",
+  "note": "Segment of One, Coline Dubaux (Polarsteps). The first three sections run from the cold open to the end of the introductions; the last two are the episode's final 30 seconds. The edit places them as two clips.",
+  "sections": [
+    {
+      "name": "Cold open",
+      "ms": 16542,
+      "styles": [
+        "Sparse and gentle: soft synth arpeggio and airy pads, no kick yet",
+        "Slowly building anticipation under a guest speaking, a warm curious mood"
+      ],
+      "avoid": [
+        "Loud drums"
+      ]
+    },
+    {
+      "name": "Title drop",
+      "ms": 4500,
+      "styles": [
+        "The full groove enters on the first beat with the podcast's main hook: kick, plucky bass, shimmering arpeggio",
+        "Confident and bright, like a podcast theme"
+      ],
+      "avoid": []
+    },
+    {
+      "name": "Introductions",
+      "ms": 63000,
+      "styles": [
+        "The groove drops back at once to soft kick, light plucks and pads that stay out of the way of speech",
+        "Gradually thins out until only pads and a faint arpeggio are left"
+      ],
+      "avoid": [
+        "Busy melodies",
+        "Building energy"
+      ]
+    },
+    {
+      "name": "Closing",
+      "ms": 24000,
+      "styles": [
+        "The podcast's main hook returns quietly: soft arpeggio, plucky bass and pads under a goodbye",
+        "Builds gently toward the end"
+      ],
+      "avoid": [
+        "Loud drums"
+      ]
+    },
+    {
+      "name": "Closing title",
+      "ms": 6000,
+      "styles": [
+        "A final resolving chord on the first beat, then it rings out and fades to silence",
+        "No drums after the first beat"
+      ],
+      "avoid": [
+        "Drums continuing"
+      ]
+    }
+  ]
+}

@@ -76,6 +76,7 @@ import { STORIES as OAPU_STORIES, STORY_KEYS as OAPU_STORY_KEYS } from "./OneAge
 import { OneAgentPerUserThumbnail, YOUTUBE_THUMBNAIL_SIZE } from "./OneAgentPerUser/Thumbnail";
 import { VideoKitCompositions } from "./VideoKit/Compositions";
 import { FiveWaysCompositions } from "./FiveWays/Compositions";
+import { SegmentOfOneCompositions } from "./SegmentOfOne/Compositions";
 
 const achievementBadgeIconSchema = z.enum([
   "rocket",
@@ -112,6 +113,7 @@ export const RemotionRoot: React.FC = () => {
       {/* Cards for edited talking-head videos, on the afternoon sky */}
       <VideoKitCompositions />
       <FiveWaysCompositions />
+      <SegmentOfOneCompositions />
       {/* "One agent per user": switch story and sky in the props panel */}
       <Composition
         id="OneAgentPerUser"
