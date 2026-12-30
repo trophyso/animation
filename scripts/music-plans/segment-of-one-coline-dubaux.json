@@ -1,10 +1,10 @@
 {
   "track": "indie-electronic",
-  "note": "Segment of One, Coline Dubaux (Polarsteps). The first three sections run from the cold open to the end of the introductions; the last two are the episode's final 30 seconds. The edit places them as two clips.",
+  "note": "Segment of One, Coline Dubaux (Polarsteps). The first three sections run from the cold open into the introductions, where the edit fades the track out at 64 s. The closing replays the first 22 s, so the hook lands on both thumbnails; the generated Closing sections are unused.",
   "sections": [
     {
       "name": "Cold open",
-      "ms": 16542,
+      "ms": 16250,
       "styles": [
         "Sparse and gentle: soft synth arpeggio and airy pads, no kick yet",
         "Slowly building anticipation under a guest speaking, a warm curious mood"
@@ -24,7 +24,7 @@
     },
     {
       "name": "Introductions",
-      "ms": 63000,
+      "ms": 63250,
       "styles": [
         "The groove drops back at once to soft kick, light plucks and pads that stay out of the way of speech",
         "Gradually thins out until only pads and a faint arpeggio are left"
