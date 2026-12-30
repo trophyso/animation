@@ -7,5 +7,5 @@ export const HOSTS: Record<string, LowerThirdProps> = {
 };
 
 export const EPISODES: Record<string, EpisodeThumbnailProps> = {
-  ColineDubaux: { guest: "Coline Dubaux", role: "Product manager, Polarsteps", photo: "podcast-guests/coline-dubaux.jpg" },
+  ColineDubaux: { guest: "Coline Dubaux", role: "Senior product manager, Polarsteps", photo: "podcast-guests/coline-dubaux.jpg" },
 };
